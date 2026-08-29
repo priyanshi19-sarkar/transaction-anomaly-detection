@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Transaction Anomaly Detection</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <h1>AI Transaction Anomaly Detection</h1>
+
+        <p class="subtitle">
+            Detect suspicious transactions using Machine Learning
+        </p>
+
+
+        <!-- Transaction Form -->
+        <form action="/predict" method="POST">
+
+            <label for="amount">
+                Transaction Amount
+            </label>
+
+            <input
+                type="number"
+                id="amount"
+                name="amount"
+                placeholder="Enter transaction amount"
+                step="any"
+                min="0"
+                required
+            >
+
+
+            <label for="time">
+                Transaction Time
+            </label>
+
+            <input
+                type="number"
+                id="time"
+                name="time"
+                placeholder="Enter transaction time"
+                step="any"
+                min="0"
+                required
+            >
+
+
+            <button type="submit">
+                Analyze Transaction
+            </button>
+
+        </form>
+
+
+        <!-- Prediction Result -->
+        {% if result %}
+
+        <div class="result
+            {% if 'NORMAL' in result %}
+                normal
+            {% else %}
+                anomalous
+            {% endif %}
+        ">
+
+            <h2>
+                {% if 'NORMAL' in result %}
+                    🟢 {{ result }}
+                {% else %}
+                    🔴 {{ result }}
+                {% endif %}
+            </h2>
+
+
+            <p>
+                {{ message }}
+            </p>
+
+
+            <!-- Risk Level -->
+            <div class="risk-level">
+
+                <span>Risk Level</span>
+
+                {% if 'NORMAL' in result %}
+
+                    <strong class="low-risk">
+                        LOW RISK
+                    </strong>
+
+                {% else %}
+
+                    <strong class="high-risk">
+                        HIGH RISK
+                    </strong>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- Anomaly Score -->
+            <p class="score">
+
+                Anomaly Score:
+                <strong>{{ score }}</strong>
+
+            </p>
+
+        </div>
+
+        {% endif %}
+
+
+
+        <!-- Dashboard -->
+        <div class="dashboard">
+
+            <h2>
+                Transaction Monitoring Dashboard
+            </h2>
+
+
+            <div class="stats">
+
+                <!-- Total -->
+                <div class="stat-card">
+
+                    <h3>{{ total }}</h3>
+
+                    <p>
+                        Total Transactions
+                    </p>
+
+                </div>
+
+
+                <!-- Normal -->
+                <div class="stat-card normal-stat">
+
+                    <h3>{{ normal }}</h3>
+
+                    <p>
+                        Normal Transactions
+                    </p>
+
+                </div>
+
+
+                <!-- Anomalous -->
+                <div class="stat-card anomaly-stat">
+
+                    <h3>{{ anomalous }}</h3>
+
+                    <p>
+                        Anomalous Transactions
+                    </p>
+
+                </div>
+
+
+                <!-- Normal Rate -->
+                <div class="stat-card">
+
+                    <h3>{{ normal_rate }}%</h3>
+
+                    <p>
+                        Normal Rate
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Transaction History -->
+        <div class="history">
+
+            <h2>
+                Recent Transactions
+            </h2>
+
+
+            {% if history %}
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Time</th>
+                        <th>Amount</th>
+                        <th>Result</th>
+                        <th>Score</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for transaction in history %}
+
+                    <tr>
+
+                        <td>
+                            {{ transaction.time }}
+                        </td>
+
+
+                        <td>
+                            ₹{{ transaction.amount }}
+                        </td>
+
+
+                        <td>
+
+                            {% if 'NORMAL' in transaction.result %}
+
+                                <span class="normal-label">
+                                    NORMAL
+                                </span>
+
+                            {% else %}
+
+                                <span class="anomaly-label">
+                                    ANOMALOUS
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td>
+                            {{ transaction.score }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+
+            {% else %}
+
+            <p class="no-history">
+                No transactions analyzed yet.
+            </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
